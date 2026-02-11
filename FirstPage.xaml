@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Tasker.FirstPage"
+             BackgroundColor="Black">
+
+    <Grid BackgroundColor="Black">
+
+        <Border Stroke="White"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 25"
+                BackgroundColor="White"
+                Padding="40"
+                HorizontalOptions="Center"
+                VerticalOptions="Center"
+                WidthRequest="450">
+
+            <Border.Shadow>
+                <Shadow Brush="Black"
+                        Offset="0,10"
+                        Radius="20"
+                        Opacity="0.3" />
+            </Border.Shadow>
+
+            <VerticalStackLayout Spacing="25">
+
+                <!-- Main Title -->
+                <Label Text="SIMPLIFY YOUR LIFE"
+                       FontSize="30"
+                       FontAttributes="Bold"
+                       HorizontalTextAlignment="Center"
+                       TextColor="Black" />
+
+                <!-- Subtitle -->
+                <Label Text="Plan smarter. Focus better. Achieve more."
+                       FontSize="16"
+                       HorizontalTextAlignment="Center"
+                       TextColor="#555555" />
+
+                <!-- Image -->
+                <Image Source="minimal_task.png"
+                       HeightRequest="220"
+                       Aspect="AspectFit"
+                       HorizontalOptions="Center" />
+
+                <!-- Button -->
+                <Button Text="Start Now"
+                        BackgroundColor="Black"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="55"
+                        WidthRequest="220"
+                        HorizontalOptions="Center"
+                        Clicked="OnGetStartedClicked" />
+
+            </VerticalStackLayout>
+
+        </Border>
+
+    </Grid>
+</ContentPage>
+

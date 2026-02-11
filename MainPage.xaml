@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:Tasker.MVVM.VIEWMODEL"
+    x:Class="Tasker.MainPage"
+    BackgroundColor="#0F0F0F">
+
+    <ContentPage.BindingContext>
+        <vm:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*"
+          Padding="20"
+          RowSpacing="20">
+
+        <!-- TITLE -->
+        <Label Text="My Tasks"
+               FontSize="28"
+               FontAttributes="Bold"
+               TextColor="White" />
+
+        <!-- SEARCH + CREATE -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto"
+              ColumnSpacing="12">
+
+            <Frame CornerRadius="16"
+                   BackgroundColor="#1C1C1E"
+                   Padding="12"
+                   HasShadow="False">
+
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="🔍" FontSize="16" />
+                    <Entry Placeholder="Search"
+                           TextColor="White"
+                           PlaceholderColor="#8E8E93"
+                           BackgroundColor="Transparent" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <Button Grid.Column="1"
+                    Text="Create"
+                    Clicked="Fab_Clicked"
+                    BackgroundColor="#2C2C2E"
+                    TextColor="White"
+                    CornerRadius="18"
+                    Padding="18,10" />
+        </Grid>
+
+        <!-- CATEGORIES -->
+        <VerticalStackLayout Grid.Row="2"
+                             Spacing="12">
+
+            <Label Text="Categories"
+                   TextColor="#B0B0B0"
+                   FontSize="14"
+                   FontAttributes="Bold" />
+
+            <ScrollView Orientation="Horizontal"
+                        HorizontalScrollBarVisibility="Never">
+
+                <HorizontalStackLayout
+                    Spacing="14"
+                    BindableLayout.ItemsSource="{Binding Categories}">
+
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+
+                            <Frame BackgroundColor="Grey"
+                                   CornerRadius="18"
+                                   WidthRequest="160"
+                                   HeightRequest="120"
+                                   Padding="14"
+                                   HasShadow="False"
+                                   BorderColor="black">
+
+                                <!-- TAP CATEGORY -->
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="Category_Tapped"
+                                        CommandParameter="{Binding .}" />
+                                </Frame.GestureRecognizers>
+
+                                <!-- SELECTED BORDER -->
+                                <Frame.Triggers>
+                                    <DataTrigger TargetType="Frame"
+                                                 Binding="{Binding IsSelected}"
+                                                 Value="True">
+                                        <Setter Property="BorderColor"
+                                                Value="White" />
+                                    </DataTrigger>
+                                </Frame.Triggers>
+
+                                <VerticalStackLayout Spacing="8">
+
+                                    <Label Text="{Binding TaskCount, StringFormat='{0} Tasks'}"
+                                           FontSize="12"
+                                           TextColor="#A1A1A6" />
+
+                                    <Label Text="{Binding Name}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           TextColor="White" />
+
+                                    <ProgressBar Progress="{Binding Progress}"
+                                                 HeightRequest="6" />
+
+                                    <Label Text="{Binding ProgressPercentText}"
+                                           FontSize="11"
+                                           TextColor="#A1A1A6" />
+                                </VerticalStackLayout>
+
+                            </Frame>
+
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+
+                </HorizontalStackLayout>
+            </ScrollView>
+        </VerticalStackLayout>
+
+        <!-- TASKS -->
+        <Frame Grid.Row="3"
+               BackgroundColor="#1C1C1E"
+               CornerRadius="20"
+               Padding="16"
+               HasShadow="False">
+
+            <VerticalStackLayout Spacing="14">
+
+                <!-- FILTER BUTTONS -->
+                <HorizontalStackLayout Spacing="10">
+
+                    <Button Text="All"
+                            Clicked="FilterAll_Clicked"
+                            BackgroundColor="white"
+                            TextColor="Black"
+                            CornerRadius="14"
+                            Padding="16,8" />
+
+                    <Button Text="Pending"
+                            Clicked="FilterPending_Clicked"
+                            BackgroundColor="white"
+                            TextColor="Black"
+                            CornerRadius="14"
+                            Padding="16,8" />
+
+                    <Button Text="Done"
+                            Clicked="FilterDone_Clicked"
+                            BackgroundColor="white"
+                            TextColor="Black"
+                            CornerRadius="14"
+                            Padding="16,8" />
+                </HorizontalStackLayout>
+
+                <!-- TASK LIST -->
+                <ScrollView>
+                    <VerticalStackLayout
+                        Spacing="10"
+                        BindableLayout.ItemsSource="{Binding VisibleTasks}">
+
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+
+                                <Frame BackgroundColor="#2C2C2E"
+                                       CornerRadius="16"
+                                       Padding="12"
+                                       HasShadow="False">
+
+                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                          ColumnSpacing="10">
+
+                                        <CheckBox IsChecked="{Binding IsDone}"
+                                                  Color="White" />
+
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Title}"
+                                               TextColor="White"
+                                               VerticalOptions="Center" />
+
+                                        <HorizontalStackLayout Grid.Column="2"
+                                                               Spacing="6">
+
+                                            <Button Text="✏"
+                                                    Padding="6"
+                                                    CornerRadius="10"
+                                                    BackgroundColor="#3A3A3C"
+                                                    Clicked="EditTaskBtn_Clicked"
+                                                    CommandParameter="{Binding .}" />
+
+                                            <Button Text="🗑"
+                                                    Padding="6"
+                                                    CornerRadius="10"
+                                                    BackgroundColor="white"
+                                                    Clicked="DeleteTaskBtn_Clicked"
+                                                    CommandParameter="{Binding .}" />
+                                        </HorizontalStackLayout>
+                                    </Grid>
+
+                                </Frame>
+
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+
+                    </VerticalStackLayout>
+                </ScrollView>
+
+            </VerticalStackLayout>
+        </Frame>
+
+    </Grid>
+</ContentPage>
